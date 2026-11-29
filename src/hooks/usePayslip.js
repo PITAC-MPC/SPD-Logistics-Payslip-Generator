@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import {
   sanitizeDecimalString,
   sanitizeIntegerString,
+  toDescriptionLines,
   todayISO,
 } from '../lib/format';
 
@@ -22,7 +23,7 @@ function makeId() {
 function createDescription() {
   return {
     id: makeId(),
-    description: '',
+    description: [''],
     trips: '',
     rate: '',
   };
@@ -31,7 +32,8 @@ function createDescription() {
 function createHelper() {
   return {
     id: makeId(),
-    name: 'Helper',
+    name: '',
+    description: [''],
     number: '',
     trips: '1',
     rate: '',
@@ -64,7 +66,7 @@ export function createEmptyState() {
 function normalizeDescription(row) {
   return {
     id: typeof row?.id === 'string' && row.id ? row.id : makeId(),
-    description: String(row?.description ?? row?.location ?? ''),
+    description: toDescriptionLines(row?.description ?? row?.location ?? ''),
     trips: sanitizeIntegerString(row?.trips ?? row?.quantity ?? ''),
     rate: sanitizeDecimalString(row?.rate ?? ''),
   };
@@ -77,7 +79,8 @@ function normalizeHelper(row) {
 
   return {
     id: typeof row?.id === 'string' && row.id ? row.id : makeId(),
-    name: String(row?.name ?? 'Helper'),
+    name: String(row?.name ?? ''),
+    description: toDescriptionLines(row?.description ?? ''),
     number: sanitizeIntegerString(row?.number ?? ''),
     trips: hasStoredTrips ? sanitizeIntegerString(row.trips) : '1',
     rate: sanitizeDecimalString(row?.rate ?? ''),
@@ -209,10 +212,58 @@ export default function usePayslip() {
         }
 
         if (field === 'description') {
-          return { ...row, description: String(value ?? '') };
+          return { ...row, description: toDescriptionLines(value) };
         }
 
         return row;
+      }),
+    }));
+  };
+
+  const updateDescriptionLine = (id, lineIndex, value) => {
+    setState((current) => ({
+      ...current,
+      descriptions: current.descriptions.map((row) => {
+        if (row.id !== id) return row;
+
+        return {
+          ...row,
+          description: toDescriptionLines(row.description).map((line, index) =>
+            index === lineIndex ? String(value ?? '') : line,
+          ),
+        };
+      }),
+    }));
+  };
+
+  const addDescriptionLine = (id) => {
+    setState((current) => ({
+      ...current,
+      descriptions: current.descriptions.map((row) =>
+        row.id === id
+          ? {
+              ...row,
+              description: [...toDescriptionLines(row.description), ''],
+            }
+          : row,
+      ),
+    }));
+  };
+
+  const removeDescriptionLine = (id, lineIndex) => {
+    setState((current) => ({
+      ...current,
+      descriptions: current.descriptions.map((row) => {
+        if (row.id !== id) return row;
+
+        const lines = toDescriptionLines(row.description);
+
+        if (lines.length <= 1) return { ...row, description: [''] };
+
+        return {
+          ...row,
+          description: lines.filter((_, index) => index !== lineIndex),
+        };
       }),
     }));
   };
@@ -274,7 +325,59 @@ export default function usePayslip() {
           return { ...row, name: String(value ?? '') };
         }
 
+        if (field === 'description') {
+          return { ...row, description: toDescriptionLines(value) };
+        }
+
         return row;
+      }),
+    }));
+  };
+
+  const updateHelperLine = (id, lineIndex, value) => {
+    setState((current) => ({
+      ...current,
+      helpers: current.helpers.map((row) => {
+        if (row.id !== id) return row;
+
+        return {
+          ...row,
+          description: toDescriptionLines(row.description).map((line, index) =>
+            index === lineIndex ? String(value ?? '') : line,
+          ),
+        };
+      }),
+    }));
+  };
+
+  const addHelperLine = (id) => {
+    setState((current) => ({
+      ...current,
+      helpers: current.helpers.map((row) =>
+        row.id === id
+          ? {
+              ...row,
+              description: [...toDescriptionLines(row.description), ''],
+            }
+          : row,
+      ),
+    }));
+  };
+
+  const removeHelperLine = (id, lineIndex) => {
+    setState((current) => ({
+      ...current,
+      helpers: current.helpers.map((row) => {
+        if (row.id !== id) return row;
+
+        const lines = toDescriptionLines(row.description);
+
+        if (lines.length <= 1) return { ...row, description: [''] };
+
+        return {
+          ...row,
+          description: lines.filter((_, index) => index !== lineIndex),
+        };
       }),
     }));
   };
@@ -333,12 +436,18 @@ export default function usePayslip() {
     state,
     updateMeta,
     updateDescription,
+    updateDescriptionLine,
+    addDescriptionLine,
+    removeDescriptionLine,
     addDescription,
     removeDescription,
     updateDeduction,
     addDeduction,
     removeDeduction,
     updateHelper,
+    updateHelperLine,
+    addHelperLine,
+    removeHelperLine,
     addHelper,
     removeHelper,
     updateHelperDeduction,

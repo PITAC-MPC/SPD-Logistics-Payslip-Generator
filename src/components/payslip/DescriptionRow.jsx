@@ -1,8 +1,17 @@
-import { formatPeso } from '../../lib/format';
+import { formatPeso, toDescriptionLines } from '../../lib/format';
 import NumericInput from '../ui/NumericInput';
 
-export default function DescriptionRow({ row, index, onUpdate, onRemove }) {
-  const isEmpty = !row.description.trim() && !row.trips && !row.rate;
+export default function DescriptionRow({
+  row,
+  index,
+  onUpdate,
+  onRemove,
+  onLineChange,
+  onAddLine,
+  onRemoveLine,
+}) {
+  const lines = toDescriptionLines(row.description);
+  const isEmpty = !lines.some((line) => line.trim()) && !row.trips && !row.rate;
 
   return (
     <tr
@@ -15,16 +24,53 @@ export default function DescriptionRow({ row, index, onUpdate, onRemove }) {
       <td className="row-number">{index + 1}</td>
 
       <td>
-        <input
-          type="text"
-          data-nav
-          className="form-control form-control-sm table-input"
-          value={row.description}
-          onChange={(event) => onUpdate('description', event.target.value)}
-          placeholder="Enter description"
-          aria-label={`Description for row ${index + 1}`}
-          autoComplete="off"
-        />
+        <div className="description-lines">
+          {lines.map((line, lineIndex) => (
+            <div className="description-line" key={lineIndex}>
+              <input
+                type="text"
+                data-nav
+                className="form-control form-control-sm table-input"
+                value={line}
+                onChange={(event) =>
+                  onLineChange(lineIndex, event.target.value)
+                }
+                placeholder={
+                  lineIndex === 0 ? 'Enter description' : 'Another description'
+                }
+                aria-label={
+                  lineIndex === 0
+                    ? `Description for row ${index + 1}`
+                    : `Description ${lineIndex + 1} for row ${index + 1}`
+                }
+                autoComplete="off"
+              />
+
+              {lines.length > 1 ? (
+                <button
+                  type="button"
+                  className="description-line-remove"
+                  onClick={() => onRemoveLine(lineIndex)}
+                  aria-label={`Remove description ${lineIndex + 1} from row ${index + 1}`}
+                  title="Remove description"
+                >
+                  <i className="bi bi-x-lg" aria-hidden="true" />
+                </button>
+              ) : null}
+            </div>
+          ))}
+
+          <button
+            type="button"
+            data-nav
+            className="description-line-add"
+            onClick={onAddLine}
+            aria-label={`Add a description to row ${index + 1}`}
+          >
+            <i className="bi bi-plus-lg me-1" aria-hidden="true" />
+            Add description
+          </button>
+        </div>
       </td>
 
       <td className="numeric-cell">

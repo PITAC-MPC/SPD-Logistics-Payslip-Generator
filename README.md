@@ -59,17 +59,17 @@ npm run dist      # Build the Windows NSIS and portable releases
 
 ### Payslip Components
 
-| File                                             | Purpose                                                                                                                           |
-| ------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------- |
-| `src/components/payslip/PayslipHeader.jsx`       | Driver metadata form for name, vehicle type, plate number, and date.                                                              |
-| `src/components/payslip/DescriptionsSection.jsx` | Payout descriptions section. Renders the description table, Add Description action, empty state, deduction sub-table, and totals. |
-| `src/components/payslip/DescriptionRow.jsx`      | Editable row for one payout description. Handles description, trips, rate, computed amount, and row removal.                      |
-| `src/components/payslip/HelpersSection.jsx`      | Helper payout section. Renders the helper table, Add Helper action, empty state, deduction sub-table, and totals.                 |
-| `src/components/payslip/HelperRow.jsx`           | Editable row for one helper. Handles helper name, headcount, rate, computed amount, and row removal.                              |
-| `src/components/payslip/DeductionsTable.jsx`     | Deduction sub-table for a section. Renders the deductions heading, rows, remove actions, and empty state.                         |
-| `src/components/payslip/DeductionRow.jsx`        | Editable deduction row with reason, amount, and row removal.                                                                      |
-| `src/components/payslip/SectionTotalRow.jsx`     | Labeled total row used for total amount, total deductions, and net total.                                                         |
-| `src/components/payslip/PrintFooter.jsx`         | Print-only signature area with side-by-side "Prepared By" and "Received by" lines.                                                |
+| File                                             | Purpose                                                                                                                                                  |
+| ------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `src/components/payslip/PayslipHeader.jsx`       | Driver metadata form for name, vehicle type, plate number, and date.                                                                                     |
+| `src/components/payslip/DescriptionsSection.jsx` | Payout descriptions section. Renders the description table, Add Description action, empty state, deduction sub-table, and totals.                        |
+| `src/components/payslip/DescriptionRow.jsx`      | Editable payout row. Holds multiple description lines that share one trips/rate/amount total, with per-line add/remove controls and row removal.         |
+| `src/components/payslip/HelpersSection.jsx`      | Helper payout section. Renders the helper table with Name and Description columns, Add Helper action, empty state, deduction sub-table, and totals.      |
+| `src/components/payslip/HelperRow.jsx`           | Editable helper row. Holds multiple description lines that share one name/headcount/trips/rate total, with per-line add/remove controls and row removal. |
+| `src/components/payslip/DeductionsTable.jsx`     | Deduction sub-table for a section. Renders the deductions heading, rows, remove actions, and empty state.                                                |
+| `src/components/payslip/DeductionRow.jsx`        | Editable deduction row with reason, amount, and row removal.                                                                                             |
+| `src/components/payslip/SectionTotalRow.jsx`     | Labeled total row used for total amount, total deductions, and net total.                                                                                |
+| `src/components/payslip/PrintFooter.jsx`         | Print-only signature area with side-by-side "Prepared By" and "Received by" lines.                                                                       |
 
 ### Shared UI Components
 
@@ -106,6 +106,9 @@ npm run dist      # Build the Windows NSIS and portable releases
 | `tests/calculations.test.js`       | Vitest coverage for description/helper calculations, multiple and negative deductions, blank input handling, rounding, input sanitizers, date/peso formatting, and PDF filename generation. |
 | `tests/gridNavigation.test.js`     | Unit coverage for row/column keyboard navigation bounds, clamping, empty rows, and cross-section traversal.                                                                                 |
 | `tests/gridNavigation.dom.test.js` | jsdom integration coverage for the app bar, header, section actions, and add/remove keyboard flows.                                                                                         |
+| `tests/printPayslip.test.js`       | Vitest coverage for print visibility, table headers, helper rows, and description/helper trips totals.                                                                                      |
+| `tests/draftMigration.dom.test.js` | jsdom coverage for loading legacy drafts, including legacy helper rows and their one-trip default.                                                                                          |
+| `tests/inputBehavior.dom.test.js`  | jsdom coverage for blank numeric/text inputs, placeholders, and text caret behavior.                                                                                                        |
 
 ## Generated Directories
 

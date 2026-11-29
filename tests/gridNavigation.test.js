@@ -83,7 +83,7 @@ describe('vertical navigation', () => {
 });
 
 describe('cross-section traversal', () => {
-  const rows = [3, 3, 2, 3, 2];
+  const rows = [4, 3, 2, 6, 2];
 
   it('flows from description rows into description deductions', () => {
     expect(move(1, 2, rows, NAV_DIRECTIONS.down)).toEqual({
