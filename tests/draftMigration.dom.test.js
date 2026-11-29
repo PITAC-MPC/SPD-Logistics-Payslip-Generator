@@ -64,5 +64,29 @@ describe('draft migration', () => {
     expect(container.textContent).not.toContain('Quantity');
     expect(container.textContent).toContain('Total Amount');
     expect(container.textContent).toContain('300.00');
+
+    const [descriptionTripsTotal] = container.querySelectorAll('.trips-total');
+
+    expect(descriptionTripsTotal.textContent).toBe('3');
+  });
+
+  it('defaults legacy helper rows to one trip so their amounts are preserved', () => {
+    const helperRow = container.querySelector(
+      'tr[data-nav-section="helpers"][data-row-type="main"]',
+    );
+    const [nameInput, numberInput, tripsInput, rateInput] =
+      helperRow.querySelectorAll('input[data-nav]');
+
+    expect(nameInput.value).toBe('Helper');
+    expect(numberInput.value).toBe('1');
+    expect(tripsInput.value).toBe('1');
+    expect(rateInput.value).toBe('200');
+    expect(helperRow.querySelector('.amount-cell').textContent).toContain(
+      '200.00',
+    );
+
+    const tripsTotals = container.querySelectorAll('.trips-total');
+
+    expect(tripsTotals[1].textContent).toBe('1');
   });
 });

@@ -326,6 +326,18 @@ input {
   background: #fbfdff;
 }
 
+.payslip-table tfoot td {
+  padding: 0.5rem 0.6rem;
+  color: var(--payslip-ink);
+  background: #f8fafc;
+  border-top: 1px solid var(--payslip-line-strong);
+  font-weight: 600;
+}
+
+.payslip-table tfoot .trips-total {
+  font-variant-numeric: tabular-nums;
+}
+
 .col-index {
   width: 44px;
 }
@@ -347,6 +359,10 @@ input {
 }
 
 .col-helpers-number {
+  width: 86px;
+}
+
+.col-helpers-trips {
   width: 86px;
 }
 
@@ -678,7 +694,7 @@ input {
 }
 
 .helpers-table {
-  min-width: 620px;
+  min-width: 706px;
   font-size: 0.78rem;
 }
 

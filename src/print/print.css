@@ -158,6 +158,18 @@
   break-inside: avoid;
 }
 
+.print-table tfoot td {
+  padding: 2pt 4pt;
+  color: #111827;
+  border-top: 1pt solid #111827;
+  border-bottom: 0;
+  font-weight: 700;
+}
+
+.print-table tfoot .print-trips-total {
+  font-variant-numeric: tabular-nums;
+}
+
 .print-table .print-row-number {
   color: #6b7280;
   font-size: 7pt;
@@ -315,6 +327,10 @@
 }
 
 .print-helpers .print-table tbody td {
+  padding: 2pt 3pt;
+}
+
+.print-helpers .print-table tfoot td {
   padding: 2pt 3pt;
 }
 

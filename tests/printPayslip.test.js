@@ -67,7 +67,15 @@ describe('print helper section', () => {
   it('shows the helper section when at least one helper has a rate', () => {
     const markup = renderPrint(
       makeState({
-        helpers: [{ id: 'h1', name: 'Juan', number: '1', rate: '200' }],
+        helpers: [
+          {
+            id: 'h1',
+            name: 'Juan',
+            number: '1',
+            trips: '2',
+            rate: '200',
+          },
+        ],
       }),
     );
     const helperSection = markup.slice(markup.indexOf('print-helpers'));
@@ -78,7 +86,9 @@ describe('print helper section', () => {
     expect(helperSection).toContain('<thead');
     expect(helperSection).toContain('<th scope="col">Helper</th>');
     expect(helperSection).toContain('>Number<');
+    expect(helperSection).toContain('>Trips<');
     expect(helperSection).toContain('>Amount<');
+    expect(helperSection).toContain('print-trips-total">2<');
     expect(markup).toContain('Juan');
   });
 });
@@ -112,5 +122,36 @@ describe('print headings', () => {
 
     expect(markup).toContain('>Trips<');
     expect(markup).not.toContain('Quantity');
+  });
+});
+
+describe('print trips totals', () => {
+  it('totals driver trips in a table footer', () => {
+    const markup = renderPrint(
+      makeState({
+        descriptions: [
+          { id: 't1', description: 'Route A', trips: '2', rate: '100' },
+          { id: 't2', description: 'Route B', trips: '3', rate: '100' },
+        ],
+      }),
+    );
+
+    expect(markup).toContain('<tfoot>');
+    expect(markup).toContain('print-trips-total">5<');
+  });
+
+  it('totals helper trips in the helper table footer', () => {
+    const markup = renderPrint(
+      makeState({
+        helpers: [
+          { id: 'h1', name: 'Juan', number: '1', trips: '2', rate: '200' },
+          { id: 'h2', name: 'Pedro', number: '2', trips: '3', rate: '200' },
+        ],
+      }),
+    );
+    const helperSection = markup.slice(markup.indexOf('print-helpers'));
+
+    expect(helperSection).toContain('<tfoot>');
+    expect(helperSection).toContain('print-trips-total">5<');
   });
 });

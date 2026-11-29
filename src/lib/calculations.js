@@ -10,12 +10,21 @@ export function computeDescriptionRows(descriptions = []) {
 export function computeHelperRows(helpers = []) {
   return helpers.map((row) => ({
     ...row,
-    amount: round2(toNumber(row.number) * toNumber(row.rate)),
+    amount: round2(
+      toNumber(row.number) * toNumber(row.trips) * toNumber(row.rate),
+    ),
   }));
 }
 
 export function sumAmounts(rows = []) {
   return round2(rows.reduce((total, row) => total + toNumber(row.amount), 0));
+}
+
+export function sumTrips(rows = []) {
+  return rows.reduce(
+    (total, row) => total + toNumber(row.trips ?? row.quantity),
+    0,
+  );
 }
 
 function deductionTotal(rows, legacyAmount) {
@@ -30,6 +39,7 @@ export function computePayslip(state) {
   const helperRows = computeHelperRows(state?.helpers);
 
   const descriptionTotal = sumAmounts(descriptionRows);
+  const descriptionTrips = sumTrips(descriptionRows);
   const descriptionDeduction = deductionTotal(
     state?.deductions,
     state?.deduction,
@@ -37,6 +47,7 @@ export function computePayslip(state) {
   const descriptionNet = round2(descriptionTotal - descriptionDeduction);
 
   const helperTotal = sumAmounts(helperRows);
+  const helperTrips = sumTrips(helperRows);
   const helperDeduction = deductionTotal(
     state?.helperDeductions,
     state?.helperDeduction,
@@ -46,10 +57,12 @@ export function computePayslip(state) {
   return {
     descriptionRows,
     descriptionTotal,
+    descriptionTrips,
     descriptionDeduction,
     descriptionNet,
     helperRows,
     helperTotal,
+    helperTrips,
     helperDeduction,
     helperNet,
   };

@@ -152,6 +152,17 @@ export default function PrintPayslip({
               </tr>
             ))}
           </tbody>
+          <tfoot>
+            <tr>
+              <td className="print-row-number" />
+              <td>Total</td>
+              <td className="print-num print-trips-total">
+                {totals?.descriptionTrips ?? 0}
+              </td>
+              <td />
+              <td />
+            </tr>
+          </tfoot>
         </table>
 
         <PrintSummary
@@ -169,6 +180,7 @@ export default function PrintPayslip({
               <col className="print-col-index" />
               <col />
               <col className="print-col-number" />
+              <col className="print-col-trips" />
               <col className="print-col-rate" />
               <col className="print-col-amount" />
             </colgroup>
@@ -180,6 +192,9 @@ export default function PrintPayslip({
                 <th scope="col">Helper</th>
                 <th scope="col" className="print-num">
                   Number
+                </th>
+                <th scope="col" className="print-num">
+                  Trips
                 </th>
                 <th scope="col" className="print-num">
                   Rate (&#8369;)
@@ -195,6 +210,7 @@ export default function PrintPayslip({
                   <td className="print-row-number">{index + 1}</td>
                   <td>{row.name}</td>
                   <td className="print-num">{row.number}</td>
+                  <td className="print-num">{row.trips}</td>
                   <td className="print-num">{row.rate}</td>
                   <td className="print-num print-amount">
                     {formatPeso(row.amount)}
@@ -202,6 +218,17 @@ export default function PrintPayslip({
                 </tr>
               ))}
             </tbody>
+            <tfoot>
+              <tr>
+                <td className="print-row-number" />
+                <td>Total</td>
+                <td />
+                <td className="print-num print-trips-total">
+                  {totals?.helperTrips ?? 0}
+                </td>
+                <td />
+              </tr>
+            </tfoot>
           </table>
 
           <PrintSummary

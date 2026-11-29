@@ -41,6 +41,7 @@ describe('description calculations', () => {
       300, 301.5,
     ]);
     expect(result.descriptionTotal).toBe(601.5);
+    expect(result.descriptionTrips).toBe(5);
   });
 
   it('supports the legacy quantity field', () => {
@@ -94,18 +95,19 @@ describe('description calculations', () => {
 });
 
 describe('helper calculations', () => {
-  it('multiplies headcount by rate and totals the rows', () => {
+  it('multiplies headcount, trips and rate and totals the rows', () => {
     const result = computePayslip(
       makeState({
         helpers: [
-          { name: 'Helper', number: '2', rate: '250' },
-          { name: 'Helper', number: '1', rate: '100.25' },
+          { name: 'Helper', number: '2', trips: '3', rate: '250' },
+          { name: 'Helper', number: '1', trips: '2', rate: '100.25' },
         ],
       }),
     );
 
-    expect(result.helperRows.map((row) => row.amount)).toEqual([500, 100.25]);
-    expect(result.helperTotal).toBe(600.25);
+    expect(result.helperRows.map((row) => row.amount)).toEqual([1500, 200.5]);
+    expect(result.helperTotal).toBe(1700.5);
+    expect(result.helperTrips).toBe(5);
   });
 
   it('keeps the helper net separate from the description net', () => {
@@ -113,7 +115,7 @@ describe('helper calculations', () => {
       makeState({
         descriptions: [{ description: 'Route A', trips: '2', rate: '500' }],
         deductions: [{ id: 'd1', reason: 'Fuel', amount: '100' }],
-        helpers: [{ name: 'Helper', number: '1', rate: '200' }],
+        helpers: [{ name: 'Helper', number: '1', trips: '1', rate: '200' }],
         helperDeductions: [{ id: 'h1', reason: 'Advance', amount: '25' }],
       }),
     );
@@ -125,7 +127,7 @@ describe('helper calculations', () => {
   it('applies the helper deduction rows independently', () => {
     const result = computePayslip(
       makeState({
-        helpers: [{ name: 'Helper', number: '3', rate: '80' }],
+        helpers: [{ name: 'Helper', number: '3', trips: '1', rate: '80' }],
         helperDeductions: [
           { id: 'h1', reason: 'Advance', amount: '25' },
           { id: 'h2', reason: 'Uniform', amount: '15' },
@@ -144,14 +146,16 @@ describe('blank and numeric input handling', () => {
       makeState({
         descriptions: [{ description: '', trips: '', rate: '' }],
         deductions: [{ id: 'd1', reason: '', amount: '' }],
-        helpers: [{ name: 'Helper', number: '', rate: '' }],
+        helpers: [{ name: 'Helper', number: '', trips: '', rate: '' }],
         helperDeductions: [{ id: 'h1', reason: '', amount: '' }],
       }),
     );
 
     expect(result.descriptionTotal).toBe(0);
+    expect(result.descriptionTrips).toBe(0);
     expect(result.descriptionNet).toBe(0);
     expect(result.helperTotal).toBe(0);
+    expect(result.helperTrips).toBe(0);
     expect(result.helperNet).toBe(0);
   });
 
@@ -159,7 +163,9 @@ describe('blank and numeric input handling', () => {
     const result = computePayslip();
 
     expect(result.descriptionTotal).toBe(0);
+    expect(result.descriptionTrips).toBe(0);
     expect(result.helperTotal).toBe(0);
+    expect(result.helperTrips).toBe(0);
   });
 
   it('rounds money to two decimals', () => {

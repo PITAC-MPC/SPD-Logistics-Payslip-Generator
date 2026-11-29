@@ -6,6 +6,7 @@ import SectionTotalRow from './SectionTotalRow';
 export default function DescriptionsSection({
   rows,
   total,
+  tripsTotal,
   deduction,
   deductions,
   net,
@@ -99,6 +100,18 @@ export default function DescriptionsSection({
                 ))
               )}
             </tbody>
+            <tfoot>
+              <tr>
+                <td className="row-number" aria-hidden="true" />
+                <td className="total-label">Total</td>
+                <td className="numeric-cell text-end trips-total">
+                  {tripsTotal}
+                </td>
+                <td aria-hidden="true" />
+                <td aria-hidden="true" />
+                <td className="row-action no-print" aria-hidden="true" />
+              </tr>
+            </tfoot>
           </table>
         </div>
       </div>

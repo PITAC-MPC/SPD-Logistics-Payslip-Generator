@@ -33,6 +33,7 @@ function createHelper() {
     id: makeId(),
     name: 'Helper',
     number: '',
+    trips: '1',
     rate: '',
   };
 }
@@ -70,10 +71,15 @@ function normalizeDescription(row) {
 }
 
 function normalizeHelper(row) {
+  // Legacy drafts have no trips field; one trip preserves their old amounts.
+  const hasStoredTrips =
+    row && Object.prototype.hasOwnProperty.call(row, 'trips');
+
   return {
     id: typeof row?.id === 'string' && row.id ? row.id : makeId(),
     name: String(row?.name ?? 'Helper'),
     number: sanitizeIntegerString(row?.number ?? ''),
+    trips: hasStoredTrips ? sanitizeIntegerString(row.trips) : '1',
     rate: sanitizeDecimalString(row?.rate ?? ''),
   };
 }
@@ -254,6 +260,10 @@ export default function usePayslip() {
 
         if (field === 'number') {
           return { ...row, number: sanitizeIntegerString(value) };
+        }
+
+        if (field === 'trips') {
+          return { ...row, trips: sanitizeIntegerString(value) };
         }
 
         if (field === 'rate') {

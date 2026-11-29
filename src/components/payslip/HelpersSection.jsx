@@ -6,6 +6,7 @@ import SectionTotalRow from './SectionTotalRow';
 export default function HelpersSection({
   rows,
   total,
+  tripsTotal,
   deduction,
   deductions,
   net,
@@ -59,6 +60,7 @@ export default function HelpersSection({
               <col className="col-index" />
               <col />
               <col className="col-helpers-number" />
+              <col className="col-helpers-trips" />
               <col className="col-helpers-rate" />
               <col className="col-helpers-amount" />
               <col className="col-action" />
@@ -73,6 +75,9 @@ export default function HelpersSection({
                   Number
                 </th>
                 <th scope="col" className="numeric-cell text-end">
+                  Trips
+                </th>
+                <th scope="col" className="numeric-cell text-end">
                   Rate (&#8369;)
                 </th>
                 <th scope="col" className="amount-cell text-end">
@@ -84,7 +89,7 @@ export default function HelpersSection({
             <tbody>
               {rows.length === 0 ? (
                 <tr>
-                  <td colSpan={6} className="empty-state">
+                  <td colSpan={7} className="empty-state">
                     No helpers yet. Add a helper row to get started.
                   </td>
                 </tr>
@@ -100,6 +105,19 @@ export default function HelpersSection({
                 ))
               )}
             </tbody>
+            <tfoot>
+              <tr>
+                <td className="row-number" aria-hidden="true" />
+                <td className="total-label">Total</td>
+                <td aria-hidden="true" />
+                <td className="numeric-cell text-end trips-total">
+                  {tripsTotal}
+                </td>
+                <td aria-hidden="true" />
+                <td aria-hidden="true" />
+                <td className="row-action no-print" aria-hidden="true" />
+              </tr>
+            </tfoot>
           </table>
         </div>
       </div>

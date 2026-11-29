@@ -190,6 +190,7 @@ export default function App() {
             <DescriptionsSection
               rows={totals.descriptionRows}
               total={totals.descriptionTotal}
+              tripsTotal={totals.descriptionTrips}
               deduction={totals.descriptionDeduction}
               deductions={state.deductions}
               net={totals.descriptionNet}
@@ -204,6 +205,7 @@ export default function App() {
             <HelpersSection
               rows={totals.helperRows}
               total={totals.helperTotal}
+              tripsTotal={totals.helperTrips}
               deduction={totals.helperDeduction}
               deductions={state.helperDeductions}
               net={totals.helperNet}
