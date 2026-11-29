@@ -119,6 +119,10 @@
   width: 20mm;
 }
 
+.print-col-name {
+  width: 20mm;
+}
+
 .print-col-number {
   width: 20mm;
 }
@@ -129,6 +133,10 @@
 
 .print-col-amount {
   width: 30mm;
+}
+
+.print-description-line + .print-description-line {
+  margin-top: 1pt;
 }
 
 .print-table thead {
@@ -275,36 +283,6 @@
   color: #111827 !important;
   font-size: 9.5pt !important;
   font-weight: 700 !important;
-}
-
-.print-summary-compact {
-  width: 58mm;
-  margin-top: 3pt;
-  font-size: 8pt;
-}
-
-.print-summary-compact .print-summary-row {
-  padding: 0.6pt 4pt 0.6pt 0;
-}
-
-.print-summary-compact .print-summary-row > span:first-child {
-  font-size: 7.5pt;
-}
-
-.print-summary-compact .print-summary-row > span:last-child {
-  font-size: 8pt;
-}
-
-.print-summary-compact .print-summary-deductions-head > span {
-  font-size: 7pt;
-}
-
-.print-summary-compact .print-summary-deduction-row > span {
-  font-size: 7pt;
-}
-
-.print-summary-compact .print-summary-net > span {
-  font-size: 9pt !important;
 }
 
 .print-helpers {

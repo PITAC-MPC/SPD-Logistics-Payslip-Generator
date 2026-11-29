@@ -25,7 +25,15 @@ beforeEach(() => {
         { id: 't2', location: '', trips: '', rate: '' },
       ],
       deductions: [{ id: 'd1', reason: 'Fuel', amount: '50' }],
-      helpers: [{ id: 'h1', name: 'Helper', number: '1', rate: '200' }],
+      helpers: [
+        {
+          id: 'h1',
+          name: 'Helper',
+          description: 'Legacy helper',
+          number: '1',
+          rate: '200',
+        },
+      ],
       helperDeductions: [],
     }),
   );
@@ -74,10 +82,11 @@ describe('draft migration', () => {
     const helperRow = container.querySelector(
       'tr[data-nav-section="helpers"][data-row-type="main"]',
     );
-    const [nameInput, numberInput, tripsInput, rateInput] =
+    const [nameInput, descriptionInput, numberInput, tripsInput, rateInput] =
       helperRow.querySelectorAll('input[data-nav]');
 
     expect(nameInput.value).toBe('Helper');
+    expect(descriptionInput.value).toBe('Legacy helper');
     expect(numberInput.value).toBe('1');
     expect(tripsInput.value).toBe('1');
     expect(rateInput.value).toBe('200');

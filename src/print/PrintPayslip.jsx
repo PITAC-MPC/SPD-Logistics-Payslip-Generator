@@ -1,31 +1,38 @@
 import PrintFooter from '../components/payslip/PrintFooter';
-import { formatDateLong, formatPeso, toNumber } from '../lib/format';
+import {
+  formatDateLong,
+  formatPeso,
+  toDescriptionLines,
+  toNumber,
+} from '../lib/format';
 
 function hasDescriptionContent(row) {
+  const lines = toDescriptionLines(row.description);
+
   return Boolean(
-    String(row.description ?? '').trim() ||
+    lines.some((line) => line.trim()) ||
     String(row.trips ?? row.quantity ?? '').trim() ||
     String(row.rate ?? '').trim(),
   );
 }
 
 function hasHelperContent(row) {
-  return Boolean(String(row.rate ?? '').trim());
+  const lines = toDescriptionLines(row.description);
+
+  return Boolean(
+    String(row.name ?? '').trim() ||
+    lines.some((line) => line.trim()) ||
+    String(row.rate ?? '').trim(),
+  );
 }
 
-function PrintSummary({
-  total,
-  deduction,
-  deductions = [],
-  net,
-  compact = false,
-}) {
+function PrintSummary({ total, deduction, deductions = [], net }) {
   const deductionRows = deductions.filter(
     (row) => String(row.reason ?? '').trim() || toNumber(row.amount) > 0,
   );
 
   return (
-    <div className={`print-summary${compact ? ' print-summary-compact' : ''}`}>
+    <div className="print-summary">
       <div className="print-summary-row">
         <span>Total</span>
         <span>{formatPeso(total)}</span>
@@ -143,7 +150,15 @@ export default function PrintPayslip({
             {descriptions.map((row, index) => (
               <tr key={row.id}>
                 <td className="print-row-number">{index + 1}</td>
-                <td>{row.description}</td>
+                <td>
+                  {toDescriptionLines(row.description)
+                    .filter((line) => line.trim())
+                    .map((line, lineIndex) => (
+                      <div className="print-description-line" key={lineIndex}>
+                        {line}
+                      </div>
+                    ))}
+                </td>
                 <td className="print-num">{row.trips}</td>
                 <td className="print-num">{row.rate}</td>
                 <td className="print-num print-amount">
@@ -178,6 +193,7 @@ export default function PrintPayslip({
           <table className="print-table">
             <colgroup>
               <col className="print-col-index" />
+              <col className="print-col-name" />
               <col />
               <col className="print-col-number" />
               <col className="print-col-trips" />
@@ -189,7 +205,8 @@ export default function PrintPayslip({
                 <th scope="col" className="print-row-number">
                   #
                 </th>
-                <th scope="col">Helper</th>
+                <th scope="col">Name</th>
+                <th scope="col">Description</th>
                 <th scope="col" className="print-num">
                   Number
                 </th>
@@ -209,6 +226,15 @@ export default function PrintPayslip({
                 <tr key={row.id}>
                   <td className="print-row-number">{index + 1}</td>
                   <td>{row.name}</td>
+                  <td>
+                    {toDescriptionLines(row.description)
+                      .filter((line) => line.trim())
+                      .map((line, lineIndex) => (
+                        <div className="print-description-line" key={lineIndex}>
+                          {line}
+                        </div>
+                      ))}
+                  </td>
                   <td className="print-num">{row.number}</td>
                   <td className="print-num">{row.trips}</td>
                   <td className="print-num">{row.rate}</td>
@@ -223,9 +249,11 @@ export default function PrintPayslip({
                 <td className="print-row-number" />
                 <td>Total</td>
                 <td />
+                <td />
                 <td className="print-num print-trips-total">
                   {totals?.helperTrips ?? 0}
                 </td>
+                <td />
                 <td />
               </tr>
             </tfoot>
@@ -236,7 +264,6 @@ export default function PrintPayslip({
             deduction={totals?.helperDeduction ?? 0}
             deductions={helperDeductions}
             net={totals?.helperNet ?? 0}
-            compact
           />
         </section>
       ) : null}

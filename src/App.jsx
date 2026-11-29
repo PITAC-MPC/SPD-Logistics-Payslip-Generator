@@ -32,12 +32,18 @@ export default function App() {
     state,
     updateMeta,
     updateDescription,
+    updateDescriptionLine,
+    addDescriptionLine,
+    removeDescriptionLine,
     addDescription,
     removeDescription,
     updateDeduction,
     addDeduction,
     removeDeduction,
     updateHelper,
+    updateHelperLine,
+    addHelperLine,
+    removeHelperLine,
     addHelper,
     removeHelper,
     updateHelperDeduction,
@@ -195,6 +201,9 @@ export default function App() {
               deductions={state.deductions}
               net={totals.descriptionNet}
               onUpdate={updateDescription}
+              onLineChange={updateDescriptionLine}
+              onAddLine={addDescriptionLine}
+              onRemoveLine={removeDescriptionLine}
               onAdd={addDescription}
               onRemove={removeDescription}
               onDeductionUpdate={updateDeduction}
@@ -210,6 +219,9 @@ export default function App() {
               deductions={state.helperDeductions}
               net={totals.helperNet}
               onUpdate={updateHelper}
+              onLineChange={updateHelperLine}
+              onAddLine={addHelperLine}
+              onRemoveLine={removeHelperLine}
               onAdd={addHelper}
               onRemove={removeHelper}
               onDeductionUpdate={updateHelperDeduction}

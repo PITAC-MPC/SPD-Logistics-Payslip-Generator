@@ -11,6 +11,9 @@ export default function HelpersSection({
   deductions,
   net,
   onUpdate,
+  onLineChange,
+  onAddLine,
+  onRemoveLine,
   onAdd,
   onRemove,
   onDeductionUpdate,
@@ -58,6 +61,7 @@ export default function HelpersSection({
           <table className="table payslip-table helpers-table align-middle mb-0">
             <colgroup>
               <col className="col-index" />
+              <col className="col-helpers-name" />
               <col />
               <col className="col-helpers-number" />
               <col className="col-helpers-trips" />
@@ -70,7 +74,8 @@ export default function HelpersSection({
                 <th scope="col" className="row-number">
                   #
                 </th>
-                <th scope="col">Helper</th>
+                <th scope="col">Name</th>
+                <th scope="col">Description</th>
                 <th scope="col" className="numeric-cell text-end">
                   Number
                 </th>
@@ -89,7 +94,7 @@ export default function HelpersSection({
             <tbody>
               {rows.length === 0 ? (
                 <tr>
-                  <td colSpan={7} className="empty-state">
+                  <td colSpan={8} className="empty-state">
                     No helpers yet. Add a helper row to get started.
                   </td>
                 </tr>
@@ -100,6 +105,13 @@ export default function HelpersSection({
                     row={row}
                     index={index}
                     onUpdate={(field, value) => onUpdate(row.id, field, value)}
+                    onLineChange={(lineIndex, value) =>
+                      onLineChange(row.id, lineIndex, value)
+                    }
+                    onAddLine={() => onAddLine(row.id)}
+                    onRemoveLine={(lineIndex) =>
+                      onRemoveLine(row.id, lineIndex)
+                    }
                     onRemove={() => onRemove(row.id)}
                   />
                 ))
@@ -109,6 +121,7 @@ export default function HelpersSection({
               <tr>
                 <td className="row-number" aria-hidden="true" />
                 <td className="total-label">Total</td>
+                <td aria-hidden="true" />
                 <td aria-hidden="true" />
                 <td className="numeric-cell text-end trips-total">
                   {tripsTotal}

@@ -31,12 +31,16 @@ describe('description calculations', () => {
     const result = computePayslip(
       makeState({
         descriptions: [
-          { trips: '2', rate: '150' },
+          { description: ['Route A', 'Route B'], trips: '2', rate: '150' },
           { trips: '3', rate: '100.50' },
         ],
       }),
     );
 
+    expect(result.descriptionRows[0].description).toEqual([
+      'Route A',
+      'Route B',
+    ]);
     expect(result.descriptionRows.map((row) => row.amount)).toEqual([
       300, 301.5,
     ]);
@@ -99,15 +103,50 @@ describe('helper calculations', () => {
     const result = computePayslip(
       makeState({
         helpers: [
-          { name: 'Helper', number: '2', trips: '3', rate: '250' },
-          { name: 'Helper', number: '1', trips: '2', rate: '100.25' },
+          {
+            name: 'Juan',
+            description: 'Route A',
+            number: '2',
+            trips: '3',
+            rate: '250',
+          },
+          {
+            name: 'Pedro',
+            description: 'Route B',
+            number: '1',
+            trips: '2',
+            rate: '100.25',
+          },
         ],
       }),
     );
 
+    expect(result.helperRows.map((row) => row.description)).toEqual([
+      'Route A',
+      'Route B',
+    ]);
     expect(result.helperRows.map((row) => row.amount)).toEqual([1500, 200.5]);
     expect(result.helperTotal).toBe(1700.5);
     expect(result.helperTrips).toBe(5);
+  });
+
+  it('keeps multiple description lines on one helper row', () => {
+    const result = computePayslip(
+      makeState({
+        helpers: [
+          {
+            name: 'Juan',
+            description: ['Route A', 'Route B'],
+            number: '1',
+            trips: '2',
+            rate: '100',
+          },
+        ],
+      }),
+    );
+
+    expect(result.helperRows[0].description).toEqual(['Route A', 'Route B']);
+    expect(result.helperRows[0].amount).toBe(200);
   });
 
   it('keeps the helper net separate from the description net', () => {

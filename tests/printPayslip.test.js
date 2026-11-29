@@ -43,8 +43,14 @@ describe('print helper section', () => {
     const markup = renderPrint(
       makeState({
         helpers: [
-          { id: 'h1', name: 'Juan', number: '1', rate: '' },
-          { id: 'h2', name: '', number: '', rate: '   ' },
+          {
+            id: 'h1',
+            name: '',
+            description: '',
+            number: '1',
+            rate: '',
+          },
+          { id: 'h2', name: '', description: '', number: '', rate: '   ' },
         ],
       }),
     );
@@ -71,6 +77,7 @@ describe('print helper section', () => {
           {
             id: 'h1',
             name: 'Juan',
+            description: 'Route B',
             number: '1',
             trips: '2',
             rate: '200',
@@ -84,12 +91,81 @@ describe('print helper section', () => {
     expect(helperSection).not.toContain('print-section-heading');
     expect(helperSection).not.toContain('Helpers');
     expect(helperSection).toContain('<thead');
-    expect(helperSection).toContain('<th scope="col">Helper</th>');
+    expect(helperSection).toContain('<th scope="col">Name</th>');
+    expect(helperSection).toContain('<th scope="col">Description</th>');
     expect(helperSection).toContain('>Number<');
     expect(helperSection).toContain('>Trips<');
     expect(helperSection).toContain('>Amount<');
     expect(helperSection).toContain('print-trips-total">2<');
     expect(markup).toContain('Juan');
+    expect(markup).toContain('Route B');
+  });
+
+  it('shows the helper section for name or description only rows', () => {
+    const markup = renderPrint(
+      makeState({
+        helpers: [
+          { id: 'h1', name: 'Juan', description: '', rate: '' },
+          { id: 'h2', name: '', description: 'Route B', rate: '' },
+        ],
+      }),
+    );
+
+    expect(markup).toContain('print-helpers');
+    expect(markup).toContain('Juan');
+    expect(markup).toContain('Route B');
+  });
+
+  it('renders multiple helper descriptions in one row', () => {
+    const markup = renderPrint(
+      makeState({
+        helpers: [
+          {
+            id: 'h1',
+            name: 'Juan',
+            description: ['Route A', 'Route B'],
+            number: '1',
+            trips: '2',
+            rate: '100',
+          },
+        ],
+      }),
+    );
+
+    expect(markup).toContain(
+      '<div class="print-description-line">Route A</div>',
+    );
+    expect(markup).toContain(
+      '<div class="print-description-line">Route B</div>',
+    );
+    expect(markup).toContain('print-trips-total">2<');
+    expect(markup).toContain('₱200.00');
+  });
+});
+
+describe('print description lines', () => {
+  it('renders multiple descriptions in one row with a single total', () => {
+    const markup = renderPrint(
+      makeState({
+        descriptions: [
+          {
+            id: 'd1',
+            description: ['Route A', 'Route B'],
+            trips: '2',
+            rate: '100',
+          },
+        ],
+      }),
+    );
+
+    expect(markup).toContain(
+      '<div class="print-description-line">Route A</div>',
+    );
+    expect(markup).toContain(
+      '<div class="print-description-line">Route B</div>',
+    );
+    expect(markup).toContain('print-trips-total">2<');
+    expect(markup).toContain('₱200.00');
   });
 });
 
