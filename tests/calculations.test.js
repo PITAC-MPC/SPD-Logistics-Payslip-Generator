@@ -96,21 +96,19 @@ describe('description calculations', () => {
 });
 
 describe('helper calculations', () => {
-  it('multiplies headcount, trips and rate and totals the rows', () => {
+  it('multiplies trips by rate and totals the rows', () => {
     const result = computePayslip(
       makeState({
         helpers: [
           {
             name: 'Juan',
             description: 'Route A',
-            number: '2',
             trips: '3',
             rate: '250',
           },
           {
             name: 'Pedro',
             description: 'Route B',
-            number: '1',
             trips: '2',
             rate: '100.25',
           },
@@ -122,8 +120,8 @@ describe('helper calculations', () => {
       'Route A',
       'Route B',
     ]);
-    expect(result.helperRows.map((row) => row.amount)).toEqual([1500, 200.5]);
-    expect(result.helperTotal).toBe(1700.5);
+    expect(result.helperRows.map((row) => row.amount)).toEqual([750, 200.5]);
+    expect(result.helperTotal).toBe(950.5);
     expect(result.helperTrips).toBe(5);
   });
 
@@ -132,7 +130,7 @@ describe('helper calculations', () => {
       makeState({
         descriptions: [{ description: 'Route A', trips: '2', rate: '500' }],
         deductions: [{ id: 'd1', reason: 'Fuel', amount: '100' }],
-        helpers: [{ name: 'Helper', number: '1', trips: '1', rate: '200' }],
+        helpers: [{ name: 'Helper', trips: '1', rate: '200' }],
         helperDeductions: [{ id: 'h1', reason: 'Advance', amount: '25' }],
       }),
     );
@@ -144,7 +142,7 @@ describe('helper calculations', () => {
   it('applies the helper deduction rows independently', () => {
     const result = computePayslip(
       makeState({
-        helpers: [{ name: 'Helper', number: '3', trips: '1', rate: '80' }],
+        helpers: [{ name: 'Helper', trips: '3', rate: '80' }],
         helperDeductions: [
           { id: 'h1', reason: 'Advance', amount: '25' },
           { id: 'h2', reason: 'Uniform', amount: '15' },
@@ -163,7 +161,7 @@ describe('blank and numeric input handling', () => {
       makeState({
         descriptions: [{ description: '', trips: '', rate: '' }],
         deductions: [{ id: 'd1', reason: '', amount: '' }],
-        helpers: [{ name: 'Helper', number: '', trips: '', rate: '' }],
+        helpers: [{ name: 'Helper', trips: '', rate: '' }],
         helperDeductions: [{ id: 'h1', reason: '', amount: '' }],
       }),
     );
@@ -194,7 +192,7 @@ describe('blank and numeric input handling', () => {
 });
 
 describe('input sanitizers', () => {
-  it('keeps only whole numbers for quantities and headcount', () => {
+  it('keeps only whole numbers for quantities and trips', () => {
     expect(sanitizeIntegerString('12a3.4')).toBe('1234');
     expect(sanitizeIntegerString('-5')).toBe('5');
   });

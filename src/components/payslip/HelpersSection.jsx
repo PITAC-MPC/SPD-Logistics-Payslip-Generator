@@ -60,7 +60,6 @@ export default function HelpersSection({
               <col className="col-index" />
               <col className="col-helpers-name" />
               <col />
-              <col className="col-helpers-number" />
               <col className="col-helpers-trips" />
               <col className="col-helpers-rate" />
               <col className="col-helpers-amount" />
@@ -73,9 +72,6 @@ export default function HelpersSection({
                 </th>
                 <th scope="col">Name</th>
                 <th scope="col">Description</th>
-                <th scope="col" className="numeric-cell text-end">
-                  Number
-                </th>
                 <th scope="col" className="numeric-cell text-end">
                   Trips
                 </th>
@@ -91,7 +87,7 @@ export default function HelpersSection({
             <tbody>
               {rows.length === 0 ? (
                 <tr>
-                  <td colSpan={8} className="empty-state">
+                  <td colSpan={7} className="empty-state">
                     No helpers yet. Add a helper row to get started.
                   </td>
                 </tr>
@@ -111,7 +107,6 @@ export default function HelpersSection({
               <tr>
                 <td className="row-number" aria-hidden="true" />
                 <td className="total-label">Total</td>
-                <td aria-hidden="true" />
                 <td aria-hidden="true" />
                 <td className="numeric-cell text-end trips-total">
                   {tripsTotal}

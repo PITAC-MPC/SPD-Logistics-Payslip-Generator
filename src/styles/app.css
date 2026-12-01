@@ -362,10 +362,6 @@ input {
   width: 130px;
 }
 
-.col-helpers-number {
-  width: 86px;
-}
-
 .col-helpers-trips {
   width: 86px;
 }
@@ -698,7 +694,7 @@ input {
 }
 
 .helpers-table {
-  min-width: 836px;
+  min-width: 750px;
   font-size: 0.78rem;
 }
 

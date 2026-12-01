@@ -65,7 +65,7 @@ npm run dist      # Build the Windows NSIS and portable releases
 | `src/components/payslip/DescriptionsSection.jsx` | Payout descriptions section. Renders the description table, Add Description action, empty state, deduction sub-table, and totals.                   |
 | `src/components/payslip/DescriptionRow.jsx`      | Editable payout row. Handles description, trips, rate, computed amount, and row removal.                                                            |
 | `src/components/payslip/HelpersSection.jsx`      | Helper payout section. Renders the helper table with Name and Description columns, Add Helper action, empty state, deduction sub-table, and totals. |
-| `src/components/payslip/HelperRow.jsx`           | Editable helper row. Handles helper name, description, headcount, trips, rate, computed amount, and row removal.                                    |
+| `src/components/payslip/HelperRow.jsx`           | Editable helper row. Handles helper name, description, trips, rate, computed amount, and row removal.                                               |
 | `src/components/payslip/DeductionsTable.jsx`     | Deduction sub-table for a section. Renders the deductions heading, rows, remove actions, and empty state.                                           |
 | `src/components/payslip/DeductionRow.jsx`        | Editable deduction row with reason, amount, and row removal.                                                                                        |
 | `src/components/payslip/SectionTotalRow.jsx`     | Labeled total row used for total amount, total deductions, and net total.                                                                           |

@@ -10,9 +10,7 @@ export function computeDescriptionRows(descriptions = []) {
 export function computeHelperRows(helpers = []) {
   return helpers.map((row) => ({
     ...row,
-    amount: round2(
-      toNumber(row.number) * toNumber(row.trips) * toNumber(row.rate),
-    ),
+    amount: round2(toNumber(row.trips) * toNumber(row.rate)),
   }));
 }
 
