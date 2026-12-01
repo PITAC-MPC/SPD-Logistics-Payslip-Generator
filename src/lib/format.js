@@ -53,13 +53,15 @@ export function formatDateLong(dateString) {
   return longDateFormatter.format(date);
 }
 
-export function toDescriptionLines(value) {
+export function toDescriptionText(value) {
   if (Array.isArray(value)) {
-    const lines = value.map((line) => String(line ?? ''));
-    return lines.length ? lines : [''];
+    return value
+      .map((line) => String(line ?? '').trim())
+      .filter(Boolean)
+      .join(' ');
   }
 
-  return [String(value ?? '')];
+  return String(value ?? '');
 }
 
 export function sanitizeIntegerString(value) {

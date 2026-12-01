@@ -1,27 +1,18 @@
 import PrintFooter from '../components/payslip/PrintFooter';
-import {
-  formatDateLong,
-  formatPeso,
-  toDescriptionLines,
-  toNumber,
-} from '../lib/format';
+import { formatDateLong, formatPeso, toNumber } from '../lib/format';
 
 function hasDescriptionContent(row) {
-  const lines = toDescriptionLines(row.description);
-
   return Boolean(
-    lines.some((line) => line.trim()) ||
+    String(row.description ?? '').trim() ||
     String(row.trips ?? row.quantity ?? '').trim() ||
     String(row.rate ?? '').trim(),
   );
 }
 
 function hasHelperContent(row) {
-  const lines = toDescriptionLines(row.description);
-
   return Boolean(
     String(row.name ?? '').trim() ||
-    lines.some((line) => line.trim()) ||
+    String(row.description ?? '').trim() ||
     String(row.rate ?? '').trim(),
   );
 }
@@ -150,15 +141,7 @@ export default function PrintPayslip({
             {descriptions.map((row, index) => (
               <tr key={row.id}>
                 <td className="print-row-number">{index + 1}</td>
-                <td>
-                  {toDescriptionLines(row.description)
-                    .filter((line) => line.trim())
-                    .map((line, lineIndex) => (
-                      <div className="print-description-line" key={lineIndex}>
-                        {line}
-                      </div>
-                    ))}
-                </td>
+                <td>{row.description}</td>
                 <td className="print-num">{row.trips}</td>
                 <td className="print-num">{row.rate}</td>
                 <td className="print-num print-amount">
@@ -226,15 +209,7 @@ export default function PrintPayslip({
                 <tr key={row.id}>
                   <td className="print-row-number">{index + 1}</td>
                   <td>{row.name}</td>
-                  <td>
-                    {toDescriptionLines(row.description)
-                      .filter((line) => line.trim())
-                      .map((line, lineIndex) => (
-                        <div className="print-description-line" key={lineIndex}>
-                          {line}
-                        </div>
-                      ))}
-                  </td>
+                  <td>{row.description}</td>
                   <td className="print-num">{row.number}</td>
                   <td className="print-num">{row.trips}</td>
                   <td className="print-num">{row.rate}</td>
