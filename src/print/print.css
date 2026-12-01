@@ -135,10 +135,6 @@
   width: 30mm;
 }
 
-.print-description-line + .print-description-line {
-  margin-top: 1pt;
-}
-
 .print-table thead {
   display: table-header-group;
 }

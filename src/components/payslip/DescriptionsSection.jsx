@@ -11,9 +11,6 @@ export default function DescriptionsSection({
   deductions,
   net,
   onUpdate,
-  onLineChange,
-  onAddLine,
-  onRemoveLine,
   onAdd,
   onRemove,
   onDeductionUpdate,
@@ -98,13 +95,6 @@ export default function DescriptionsSection({
                     row={row}
                     index={index}
                     onUpdate={(field, value) => onUpdate(row.id, field, value)}
-                    onLineChange={(lineIndex, value) =>
-                      onLineChange(row.id, lineIndex, value)
-                    }
-                    onAddLine={() => onAddLine(row.id)}
-                    onRemoveLine={(lineIndex) =>
-                      onRemoveLine(row.id, lineIndex)
-                    }
                     onRemove={() => onRemove(row.id)}
                   />
                 ))

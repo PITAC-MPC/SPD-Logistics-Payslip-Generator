@@ -326,50 +326,6 @@ input {
   background: #fbfdff;
 }
 
-.description-lines {
-  display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
-}
-
-.description-line {
-  display: flex;
-  align-items: center;
-  gap: 0.3rem;
-}
-
-.description-line .table-input {
-  flex: 1;
-  min-width: 0;
-}
-
-.description-line-remove {
-  flex: 0 0 auto;
-  padding: 0.15rem 0.3rem;
-  color: #94a3b8;
-  background: transparent;
-  border: 0;
-  font-size: 0.65rem;
-  line-height: 1;
-}
-
-.description-line-remove:hover {
-  color: #dc2626;
-}
-
-.description-line-add {
-  align-self: flex-start;
-  padding: 0;
-  color: #2563eb;
-  background: transparent;
-  border: 0;
-  font-size: 0.7rem;
-}
-
-.description-line-add:hover {
-  color: #1d4ed8;
-}
-
 .payslip-table tfoot td {
   padding: 0.5rem 0.6rem;
   color: var(--payslip-ink);
