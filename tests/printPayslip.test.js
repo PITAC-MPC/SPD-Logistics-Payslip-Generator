@@ -47,10 +47,9 @@ describe('print helper section', () => {
             id: 'h1',
             name: '',
             description: '',
-            number: '1',
             rate: '',
           },
-          { id: 'h2', name: '', description: '', number: '', rate: '   ' },
+          { id: 'h2', name: '', description: '', rate: '   ' },
         ],
       }),
     );
@@ -78,7 +77,6 @@ describe('print helper section', () => {
             id: 'h1',
             name: 'Juan',
             description: 'Route B',
-            number: '1',
             trips: '2',
             rate: '200',
           },
@@ -93,7 +91,7 @@ describe('print helper section', () => {
     expect(helperSection).toContain('<thead');
     expect(helperSection).toContain('<th scope="col">Name</th>');
     expect(helperSection).toContain('<th scope="col">Description</th>');
-    expect(helperSection).toContain('>Number<');
+    expect(helperSection).not.toContain('>Number<');
     expect(helperSection).toContain('>Trips<');
     expect(helperSection).toContain('>Amount<');
     expect(helperSection).toContain('print-trips-total">2<');
@@ -168,8 +166,8 @@ describe('print trips totals', () => {
     const markup = renderPrint(
       makeState({
         helpers: [
-          { id: 'h1', name: 'Juan', number: '1', trips: '2', rate: '200' },
-          { id: 'h2', name: 'Pedro', number: '2', trips: '3', rate: '200' },
+          { id: 'h1', name: 'Juan', trips: '2', rate: '200' },
+          { id: 'h2', name: 'Pedro', trips: '3', rate: '200' },
         ],
       }),
     );

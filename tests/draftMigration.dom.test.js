@@ -30,7 +30,7 @@ beforeEach(() => {
           id: 'h1',
           name: 'Helper',
           description: 'Legacy helper',
-          number: '1',
+          number: '2',
           rate: '200',
         },
       ],
@@ -78,24 +78,23 @@ describe('draft migration', () => {
     expect(descriptionTripsTotal.textContent).toBe('3');
   });
 
-  it('defaults legacy helper rows to one trip so their amounts are preserved', () => {
+  it('folds the legacy helper headcount into trips so amounts are preserved', () => {
     const helperRow = container.querySelector(
       'tr[data-nav-section="helpers"][data-row-type="main"]',
     );
-    const [nameInput, descriptionInput, numberInput, tripsInput, rateInput] =
+    const [nameInput, descriptionInput, tripsInput, rateInput] =
       helperRow.querySelectorAll('input[data-nav]');
 
     expect(nameInput.value).toBe('Helper');
     expect(descriptionInput.value).toBe('Legacy helper');
-    expect(numberInput.value).toBe('1');
-    expect(tripsInput.value).toBe('1');
+    expect(tripsInput.value).toBe('2');
     expect(rateInput.value).toBe('200');
     expect(helperRow.querySelector('.amount-cell').textContent).toContain(
-      '200.00',
+      '400.00',
     );
 
     const tripsTotals = container.querySelectorAll('.trips-total');
 
-    expect(tripsTotals[1].textContent).toBe('1');
+    expect(tripsTotals[1].textContent).toBe('2');
   });
 });

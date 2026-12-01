@@ -178,7 +178,6 @@ export default function PrintPayslip({
               <col className="print-col-index" />
               <col className="print-col-name" />
               <col />
-              <col className="print-col-number" />
               <col className="print-col-trips" />
               <col className="print-col-rate" />
               <col className="print-col-amount" />
@@ -190,9 +189,6 @@ export default function PrintPayslip({
                 </th>
                 <th scope="col">Name</th>
                 <th scope="col">Description</th>
-                <th scope="col" className="print-num">
-                  Number
-                </th>
                 <th scope="col" className="print-num">
                   Trips
                 </th>
@@ -210,7 +206,6 @@ export default function PrintPayslip({
                   <td className="print-row-number">{index + 1}</td>
                   <td>{row.name}</td>
                   <td>{row.description}</td>
-                  <td className="print-num">{row.number}</td>
                   <td className="print-num">{row.trips}</td>
                   <td className="print-num">{row.rate}</td>
                   <td className="print-num print-amount">
@@ -223,7 +218,6 @@ export default function PrintPayslip({
               <tr>
                 <td className="print-row-number" />
                 <td>Total</td>
-                <td />
                 <td />
                 <td className="print-num print-trips-total">
                   {totals?.helperTrips ?? 0}

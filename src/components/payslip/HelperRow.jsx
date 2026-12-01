@@ -47,18 +47,6 @@ export default function HelperRow({ row, index, onUpdate, onRemove }) {
         <NumericInput
           data-nav
           integer
-          value={row.number}
-          onValueChange={(value) => onUpdate('number', value)}
-          className="form-control-sm table-input text-end"
-          placeholder="0"
-          aria-label={`Number of helpers for helper row ${index + 1}`}
-        />
-      </td>
-
-      <td className="numeric-cell">
-        <NumericInput
-          data-nav
-          integer
           value={row.trips}
           onValueChange={(value) => onUpdate('trips', value)}
           className="form-control-sm table-input text-end"

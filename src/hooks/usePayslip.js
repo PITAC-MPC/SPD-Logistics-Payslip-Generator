@@ -34,7 +34,6 @@ function createHelper() {
     id: makeId(),
     name: '',
     description: '',
-    number: '',
     trips: '1',
     rate: '',
   };
@@ -73,16 +72,23 @@ function normalizeDescription(row) {
 }
 
 function normalizeHelper(row) {
-  // Legacy drafts have no trips field; one trip preserves their old amounts.
+  // Legacy drafts may have no trips field; one trip preserves their old amounts.
   const hasStoredTrips =
     row && Object.prototype.hasOwnProperty.call(row, 'trips');
+  const trips = hasStoredTrips ? sanitizeIntegerString(row.trips) : '1';
+  const number = sanitizeIntegerString(row?.number ?? '');
+  const numericTrips = Number(trips) || 0;
+  // Fold the removed headcount into trips so legacy payouts keep their total.
+  const migratedTrips =
+    number && number !== '1'
+      ? sanitizeIntegerString(String(numericTrips * Number(number)))
+      : trips;
 
   return {
     id: typeof row?.id === 'string' && row.id ? row.id : makeId(),
     name: String(row?.name ?? ''),
     description: toDescriptionText(row?.description ?? ''),
-    number: sanitizeIntegerString(row?.number ?? ''),
-    trips: hasStoredTrips ? sanitizeIntegerString(row.trips) : '1',
+    trips: migratedTrips,
     rate: sanitizeDecimalString(row?.rate ?? ''),
   };
 }
@@ -260,10 +266,6 @@ export default function usePayslip() {
       ...current,
       helpers: current.helpers.map((row) => {
         if (row.id !== id) return row;
-
-        if (field === 'number') {
-          return { ...row, number: sanitizeIntegerString(value) };
-        }
 
         if (field === 'trips') {
           return { ...row, trips: sanitizeIntegerString(value) };

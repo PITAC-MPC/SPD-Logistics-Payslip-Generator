@@ -42,13 +42,14 @@ afterEach(() => {
 });
 
 describe('input behavior', () => {
-  it('starts helper number inputs blank', () => {
-    const helperNumber = container.querySelector(
-      '[data-nav-section="helpers"][data-row-type="main"] input[aria-label^="Number of helpers"]',
+  it('does not render a helper number input', () => {
+    const helperRow = container.querySelector(
+      'tr[data-nav-section="helpers"][data-row-type="main"]',
     );
 
-    expect(helperNumber.value).toBe('');
-    expect(helperNumber.placeholder).toBe('0');
+    expect(
+      helperRow.querySelector('input[aria-label^="Number of helpers"]'),
+    ).toBeNull();
   });
 
   it('starts helper name and description inputs blank', () => {
